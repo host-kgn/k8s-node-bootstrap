@@ -1,5 +1,5 @@
 ---
-addtional_packages:
+additional_packages:
   - net-tools
   - mc
   - nano
