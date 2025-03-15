@@ -2,14 +2,14 @@
   dnf:
     name: "{{ item }}"
     state: present
-  loop: "{{ additional_packages }}"
+  loop: "{{ k8s_packages }}"
   when: ansible_facts['os_family'] == "RedHat"
 
-- name: Install packages apt
+- name: Install packages (apt)
   apt:
     name: "{{ item }}"
     state: present
-  loop: "{{ additional_packages }}"
+  loop: "{{ k8s_packages }}"
   when: ansible_facts['os_family'] == "Debian"
 
 - name: Create containerd directory if not exists
