@@ -1,0 +1,9 @@
+---
+- name: Install k8s repo
+  include_tasks: install-repos.yml
+
+- name: OS configuration
+  include_tasks: host-configuration.yml
+
+- name: Install k8s
+  include_tasks: install-k8s.yml

@@ -1,0 +1,19 @@
+---
+addtional_packages:
+  - net-tools
+  - mc
+  - nano
+  - git
+  - bash-completion
+  - python3
+  - tar
+  - rsyslog
+  - chrony
+  - jq
+
+k8s_packages:
+  - containerd
+  - kubectl={{ kube_version }}.{{ kube_minor_version }}-*
+  - kubelet={{ kube_version }}.{{ kube_minor_version }}-*
+  - kubeadm={{ kube_version }}.{{ kube_minor_version }}-*
+  - ipvsadm
