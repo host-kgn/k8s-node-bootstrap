@@ -12,14 +12,14 @@
   dnf:
     name: "{{ item }}"
     state: latest
-    loop: "{{ additional_packages }}"
+  loop: "{{ additional_packages }}"
   when: ansible_facts['os_family'] == "RedHat"
 
 - name: Install packages apt
   dnf:
     name: "{{ item }}"
     state: latest
-    loop: "{{ additional_packages }}"
+  loop: "{{ additional_packages }}"
   when: ansible_facts['os_family'] == "Debian"
 
 - name: Enable NTP server
