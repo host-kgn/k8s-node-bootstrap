@@ -11,7 +11,14 @@ additional_packages:
   - chrony
   - jq
 
-k8s_packages:
+k8s_packages_rpm:
+  - containerd
+  - kubectl-{{ kube_version }}.{{ kube_minor_version }}-*
+  - kubelet-{{ kube_version }}.{{ kube_minor_version }}-*
+  - kubeadm-{{ kube_version }}.{{ kube_minor_version }}-*
+  - ipvsadm
+
+k8s_packages_deb:
   - containerd
   - kubectl={{ kube_version }}.{{ kube_minor_version }}-*
   - kubelet={{ kube_version }}.{{ kube_minor_version }}-*
