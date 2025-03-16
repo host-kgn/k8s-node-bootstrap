@@ -65,7 +65,7 @@
     regexp: '^([^#].*\s*swap\s*.*)$'
     replace: '# \1'
 
-- name: Check Disable SELinux
+- name: Check if SELinux enabled
   when: ansible_facts['os_family'] == "RedHat"
   selinux:
     state: disabled
