@@ -3,7 +3,7 @@
   yum_repository:
     name: kubernetes
     description: 'Base programs for k8s'
-    baseurl: 'https://pkgs.k8s.io/core:/stable:/v{{ kube_version.split('.')[:2] | join('.') }}/rpm/'
+    baseurl: "https://pkgs.k8s.io/core:/stable:/v{{ kube_version.split('.')[:2] | join('.') }}/rpm/"
     gpgcheck: yes
     gpgkey:
       - "https://pkgs.k8s.io/core:/stable:/v{{ kube_version.split('.')[:2] | join('.') }}/rpm/repodata/repomd.xml.key"
