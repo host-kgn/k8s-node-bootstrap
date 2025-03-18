@@ -1,14 +1,14 @@
 - name: Install k8s binaries (dnf)
   dnf:
     name: "{{ item }}"
-    state: present
+    state: latest
   loop: "{{ k8s_packages_rpm }}"
   when: ansible_facts['os_family'] == "RedHat"
 
 - name: Install k8s binaries (apt)
   apt:
     name: "{{ item }}"
-    state: present
+    state: latest
   loop: "{{ k8s_packages_deb }}"
   when: ansible_facts['os_family'] == "Debian"
 

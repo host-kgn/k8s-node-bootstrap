@@ -23,3 +23,7 @@ containerd_registries:
         capabilities: ["pull", "resolve"]
         override_path: true
 ```
+
+Requirements
+------------
+`selinux` module require ansible.posix collection
