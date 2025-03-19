@@ -1,18 +1,16 @@
-k8s-node-bootstrap
-=========
+# k8s-node-bootstrap
 
 A role for configuring k8s nodes.
 
-Role Variables
---------------
+## Role Variables
 Required variables: <br>
 `kube_version` - x.y.z<br>
 `addtional_packages` - see defaults <br>
-`k8s_packages` - see defaults <br>
+`k8s_packages_rpm` - see defaults <br>
+`k8s_packages_deb` - see defaults <br>
 `containerd_registries` - list of mirrors for containerd
 
-Notes
---------------
+## Notes
 When using containerd, you may need to configure local mirrors for some container registries. You can achieve this by defining the `containerd_registries` variable:
 ```yaml
 containerd_registries:
@@ -23,9 +21,8 @@ containerd_registries:
         capabilities: ["pull", "resolve"]
 ```
 
-Requirements
-------------
-```commandline
+## Requirements
+```yaml
 collections:
   - name: community.general
     version: ">=7.0.0"
