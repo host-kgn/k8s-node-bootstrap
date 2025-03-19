@@ -1,68 +1,28 @@
 - name: Install k8s binaries (dnf)
-  dnf:
+  ansible.builtin.dnf:
     name: "{{ item }}"
     state: latest
   loop: "{{ k8s_packages_rpm }}"
   when: ansible_facts['os_family'] == "RedHat"
 
 - name: Install k8s binaries (apt)
-  apt:
+  ansible.builtin.apt:
     name: "{{ item }}"
     state: latest
   loop: "{{ k8s_packages_deb }}"
   when: ansible_facts['os_family'] == "Debian"
 
-- name: Create containerd directory if not exists
-  ansible.builtin.file:
-    path: /etc/containerd
-    state: directory
-    mode: '0755'
-
-- name: Install containerd config file
-  ansible.builtin.template:
-    src: containerd/config.toml.j2
-    dest: /etc/containerd/config.toml
-    owner: root
-    group: root
-    mode: "0644"
-  notify:
-    - Restart containerd
-
-- name: Create dirs for containerd registries
-  ansible.builtin.file:
-    path: "/etc/containerd/certs.d/{{ item.namespace }}/"
-    owner: root
-    group: root
-    mode: "0755"
-    state: directory
-  loop: "{{ containerd_registries }}"
-  when: containerd_registries is defined
-  notify:
-    - Restart containerd
-
-- name: Install containerd registries config files
-  ansible.builtin.template:
-    src: containerd/hosts.toml.j2
-    dest: "/etc/containerd/certs.d/{{ item.namespace }}/hosts.toml"
-    owner: root
-    group: root
-    mode: "0644"
-  loop: "{{ containerd_registries }}"
-  when: containerd_registries is defined
-  notify:
-    - Restart containerd
-
 - name: Load modules
-  modprobe:
+  community.general.modprobe:
     name: br_netfilter
 
 - name: Load module permanet
-  copy:
+  ansible.builtin.copy:
     src: modules-kubernetes.conf
     dest: /etc/modules-load.d/modules-kubernetes.conf
 
 - name: Set Sysctl on all nodes
-  sysctl:
+  ansible.posix.sysctl:
     name: "{{ item.name }}"
     value: "{{ item.value }}"
     state: present
@@ -76,7 +36,7 @@
 
 - name: Set Sysctl on master node(s)
   when: inventory_hostname in groups['k8s_masters']
-  sysctl:
+  ansible.posix.sysctl:
     name: "{{ item.name }}"
     value: "{{ item.value }}"
     state: present

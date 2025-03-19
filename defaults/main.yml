@@ -10,17 +10,14 @@ additional_packages:
   - rsyslog
   - chrony
   - jq
+  - ipvsadm
 
 k8s_packages_rpm:
-  - containerd
   - kubectl-{{ kube_version }}-*
   - kubelet-{{ kube_version }}-*
   - kubeadm-{{ kube_version }}-*
-  - ipvsadm
 
 k8s_packages_deb:
-  - containerd
   - kubectl={{ kube_version }}-*
   - kubelet={{ kube_version }}-*
   - kubeadm={{ kube_version }}-*
-  - ipvsadm
