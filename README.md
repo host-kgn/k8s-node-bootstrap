@@ -10,7 +10,7 @@ Required variables: <br>
 `k8s_packages_deb` - see defaults <br>
 `containerd_registries` - list of mirrors for containerd
 
-## Notes
+### Notes
 When using containerd, you may need to configure local mirrors for some container registries. You can achieve this by defining the `containerd_registries` variable:
 ```yaml
 containerd_registries:
