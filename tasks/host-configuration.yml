@@ -1,0 +1,71 @@
+- name: Set hostname
+  ansible.builtin.hostname:
+   name: "{{ inventory_hostname }}"
+
+- name: Prepare hosts file
+  ansible.builtin.template:
+    src: hosts.j2
+    dest: /etc/hosts
+  register: hosts
+
+- name: Install packages dnf
+  ansible.builtin.dnf:
+    name: "{{ item }}"
+    state: latest
+  loop: "{{ additional_packages }}"
+  when: ansible_facts['os_family'] == "RedHat"
+
+- name: Install packages apt
+  ansible.builtin.apt:
+    name: "{{ item }}"
+    state: latest
+  loop: "{{ additional_packages }}"
+  when: ansible_facts['os_family'] == "Debian"
+
+- name: Enable NTP server
+  ansible.builtin.service:
+    name: chronyd
+    state: started
+    enabled: yes
+
+- name: Enable rsyslog
+  ansible.builtin.service:
+    name: rsyslog
+    state: started
+    enabled: yes
+
+- name: Disable firewalld if possible
+  when: ansible_facts['os_family'] == "RedHat"
+  ansible.builtin.service:
+    name: firewalld
+    state: stopped
+    enabled: no
+  ignore_errors: true
+
+- name: Disable ufw
+  when: ansible_facts['os_family'] == "Debian"
+  ansible.builtin.service:
+    name: ufw
+    state: stopped
+    enabled: no
+
+- name: Check if swap enable
+  ansible.builtin.shell: swapon
+  register: swap_present
+  changed_when: false
+  ignore_errors: true
+
+- name: If swap is enabled - disable it
+  ansible.builtin.shell: swapoff -a
+  when: swap_present.stdout != ""
+
+- name: Disable SWAP in fstab
+  ansible.builtin.replace:
+    path: /etc/fstab
+    regexp: '^([^#].*\s*swap\s*.*)$'
+    replace: '# \1'
+
+- name: Disable SELinux
+  ansible.posix.selinux:
+    state: disabled
+  when: ansible_facts['os_family'] == "RedHat"

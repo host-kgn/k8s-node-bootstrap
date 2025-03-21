@@ -1,0 +1,45 @@
+- name: Install k8s binaries (dnf)
+  ansible.builtin.dnf:
+    name: "{{ item }}"
+    state: latest
+  loop: "{{ k8s_packages_rpm }}"
+  when: ansible_facts['os_family'] == "RedHat"
+
+- name: Install k8s binaries (apt)
+  ansible.builtin.apt:
+    name: "{{ item }}"
+    state: latest
+  loop: "{{ k8s_packages_deb }}"
+  when: ansible_facts['os_family'] == "Debian"
+
+- name: Load modules
+  community.general.modprobe:
+    name: br_netfilter
+
+- name: Load module permanet
+  ansible.builtin.copy:
+    src: modules-kubernetes.conf
+    dest: /etc/modules-load.d/modules-kubernetes.conf
+
+- name: Set Sysctl on all nodes
+  ansible.posix.sysctl:
+    name: "{{ item.name }}"
+    value: "{{ item.value }}"
+    state: present
+  with_items:
+    - name: net.ipv4.ip_forward
+      value: 1
+    - name: net.bridge.bridge-nf-call-iptables
+      value: 1
+    - name: net.bridge.bridge-nf-call-ip6tables
+      value: 1
+
+- name: Set Sysctl on master node(s)
+  when: inventory_hostname in groups['k8s_masters']
+  ansible.posix.sysctl:
+    name: "{{ item.name }}"
+    value: "{{ item.value }}"
+    state: present
+  with_items:
+    - name: net.ipv4.ip_nonlocal_bind
+      value: 1

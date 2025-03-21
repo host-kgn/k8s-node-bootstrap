@@ -1,0 +1,7 @@
+server = "{{ item.server }}"
+
+{% for host in item.hosts %}
+[host."{{ host.host }}"]
+  capabilities = {{ host.capabilities }}
+  override_path = {{ host.override_path | default(false) | to_json }}
+{% endfor %}
