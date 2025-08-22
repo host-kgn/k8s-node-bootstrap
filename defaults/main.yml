@@ -11,6 +11,7 @@ additional_packages:
   - chrony
   - jq
   - ipvsadm
+  - openssl
 
 k8s_packages_rpm:
   - kubectl-{{ kube_version }}-*
